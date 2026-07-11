@@ -1,0 +1,57 @@
+# MuscleMimic CMU Demo Training Config
+# Uses pre-retargeted demo motions — no AMASS download needed!
+#
+# Usage:
+#   1. uv run python scripts/setup_demo_data.py
+#   2. uv run fullbody/experiment.py --config-name=conf_fullbody_cmu_demo
+
+defaults:
+  - conf_fullbody_cmu  # Inherit CMU config
+
+wandb:
+  mode: "online"
+  tags: ["fullbody", "cmu", "demo"]
+
+experiment:
+  # Small network for quick demo
+  actor_hidden_layers: [1024, 1024, 1024, 1024]
+  critic_hidden_layers: [1024, 1024, 1024, 1024]
+
+  # Small scale for testing
+  total_timesteps: 50000000  # 50M steps (~30 min on A100)
+
+  env_params:
+    num_envs: 2048
+
+  task_factory:
+    params:
+      amass_dataset_conf:
+        # Pre-retargeted demo motions (setup by setup_demo_data.py)
+        dataset_group: null
+        rel_dataset_path:
+          - "CMU/CMU/02/02_01_poses"
+          - "CMU/CMU/07/07_01_poses"
+          - "CMU/CMU/08/08_06_poses"
+        retargeting_method: gmr
+        gmr_config:
+          src_human: smplh
+          target_fps: 30
+          solver: daqp
+          damping: 0.5
+          use_fitted_shape: true
+
+  validation:
+    amass_dataset_conf:
+      dataset_group: null
+      rel_dataset_path:
+        - "CMU/CMU/02/02_01_poses"
+      retargeting_method: gmr
+      gmr_config:
+        src_human: smplh
+        target_fps: 30
+        solver: daqp
+        damping: 0.5
+        use_fitted_shape: true
+
+  ppo_config:
+    num_steps: 80

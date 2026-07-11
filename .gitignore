@@ -1,0 +1,58 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+*.egg
+
+# JAX
+.jax_cache/
+
+# Outputs
+outputs/
+eval_recordings/
+checkpoints/
+wandb/
+*.mp4
+*.gif
+
+# Data (users download separately)
+data/amass/
+data/retargeted*/
+data/demo_cache/*.npz
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+*.env.local
+
+# Hydra
+outputs/
+multirun/
+
+# Hugging Face
+hf_cache/
+
+# Custom trajectories
+custom_trajectories/
+
+# Test artifacts
+.pytest_cache/
+htmlcov/
+.coverage
+
+# Misc
+*.log
+tmp/
+temp/
