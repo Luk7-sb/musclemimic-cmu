@@ -67,7 +67,7 @@ class PPOJax(JaxRLAlgorithmBase):
         with open_dict(exp):
             exp.num_updates = exp.total_timesteps // exp.num_steps // exp.num_envs
             exp.minibatch_size = exp.num_envs * exp.num_steps // exp.num_minibatches
-            exp.validation_interval = exp.num_updates // exp.validation.num
+            exp.validation_interval = max(1, exp.num_updates // exp.validation.num)
             exp.validation.num = int(exp.num_updates // exp.validation_interval)
 
         # utd override
